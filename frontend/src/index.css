@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-slate-50 text-slate-900 antialiased; }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-orange text-white font-semibold px-5 py-2.5 rounded-full
+           hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-orange/30;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-white text-navy font-semibold px-5 py-2.5 rounded-full
+           border border-slate-200 hover:bg-slate-50 active:scale-95 transition-all;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-slate-600 font-medium px-4 py-2 rounded-lg
+           hover:bg-slate-100 active:scale-95 transition-all;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-100 p-6;
+  }
+  .input {
+    @apply w-full border border-slate-200 rounded-xl px-4 py-3 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand
+           transition-all placeholder:text-slate-400;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .page-title {
+    @apply font-syne font-bold text-3xl text-navy;
+  }
+  .section-card {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-100;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* Chat bubble animation */
+@keyframes typingBounce {
+  0%,80%,100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+.typing-dot { animation: typingBounce 1.4s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
